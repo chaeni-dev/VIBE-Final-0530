@@ -1,0 +1,59 @@
+/* src/styles/variables.css */
+
+:root {
+  /* Brand Typography */
+  --font-title: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Brand Color Palette (HSL Tailored) */
+  --bg-primary: #070a13; /* Deep Dark Space */
+  --bg-secondary: #0e1424; /* Elevated Card/Section Background */
+  --bg-tertiary: #172036;
+  
+  /* Brand Accent Neon Colors */
+  --accent-purple: hsl(262, 83%, 58%); /* Electric Indigo */
+  --accent-cyan: hsl(187, 92%, 45%); /* Neon Cyan */
+  --accent-gradient: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  --accent-purple-glow: rgba(139, 92, 246, 0.25);
+  --accent-cyan-glow: rgba(6, 182, 212, 0.25);
+  
+  /* Levels (🌱 & 🔥) */
+  --color-baby: hsl(142, 72%, 43%); /* Mint Green for 🌱 초보 */
+  --color-baby-bg: rgba(16, 185, 129, 0.1);
+  --color-master: hsl(20, 92%, 52%); /* Sun Orange for 🔥 경험자 */
+  --color-master-bg: rgba(249, 115, 22, 0.1);
+
+  /* Status Colors */
+  --color-success: hsl(142, 72%, 43%);
+  --color-error: hsl(350, 89%, 60%);
+  --color-warning: hsl(45, 93%, 47%);
+
+  /* UI Text Colors */
+  --text-primary: #f3f4f6; /* Off-White */
+  --text-secondary: #9ca3af; /* Cool Gray */
+  --text-muted: #6b7280; /* Muted Slate */
+  
+  /* Glassmorphism Styles */
+  --glass-bg: rgba(14, 20, 36, 0.65);
+  --glass-bg-hover: rgba(23, 32, 54, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-border-hover: rgba(255, 255, 255, 0.12);
+  --glass-blur: blur(16px);
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --neon-shadow: 0 0 24px rgba(139, 92, 246, 0.15);
+
+  /* Spacing system */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  /* Layout dimensions */
+  --sidebar-width: 280px;
+  --bottom-nav-height: 72px;
+  --max-content-width: 1200px;
+  --border-radius-sm: 8px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+}

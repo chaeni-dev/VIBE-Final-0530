@@ -1,0 +1,558 @@
+/* src/components/CoffeeChatHub.css */
+
+.coffeechat-tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  width: 100%;
+  height: 100%;
+}
+
+.coffeechat-header h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.coffeechat-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+/* Split Layout Container */
+.coffeechat-container {
+  display: flex;
+  height: 65vh;
+  min-height: 520px;
+  max-height: 700px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--card-shadow);
+}
+
+/* 1. Left Room List Panel */
+.rooms-list-panel {
+  width: 340px;
+  border-right: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: rgba(14, 20, 36, 0.4);
+  flex-shrink: 0;
+}
+
+.panel-title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.panel-title-bar h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.room-count {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.rooms-scroll-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.empty-rooms {
+  padding: var(--space-xl);
+  text-align: center;
+  margin-auto: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  height: 100%;
+}
+
+.empty-rooms-icon {
+  font-size: 2.5rem;
+  opacity: 0.3;
+}
+
+.empty-rooms p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.empty-rooms .hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  max-width: 200px;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+
+/* Room Card Button */
+.room-card-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  text-align: left;
+}
+
+.room-card-btn:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.room-card-btn.active {
+  background: rgba(139, 92, 246, 0.08);
+  border-left: 3px solid var(--accent-purple);
+}
+
+.room-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.room-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.room-meta-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.room-target-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.room-target-dept {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+.room-last-msg {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.room-card-btn.pending .room-last-msg {
+  color: var(--accent-cyan);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.room-source-badge {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.pending-indicator-pill {
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: rgba(249, 115, 22, 0.12);
+  color: var(--color-master);
+  border: 1px solid rgba(249, 115, 22, 0.3);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.active-indicator-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--color-success);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--color-success);
+}
+
+/* 2. Right Active Chat Panel */
+.chat-window-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: rgba(14, 20, 36, 0.2);
+}
+
+.no-chat-selected {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  gap: var(--space-md);
+  color: var(--text-muted);
+}
+
+.no-chat-icon {
+  font-size: 3.5rem;
+  opacity: 0.15;
+}
+
+.no-chat-selected h3 {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+}
+
+.no-chat-selected p {
+  font-size: 0.85rem;
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+.chat-window-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Chat Header */
+.chat-window-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(14, 20, 36, 0.3);
+}
+
+.back-to-list-btn {
+  display: none; /* Desktop hidden */
+}
+
+.chat-header-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.chat-header-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.chat-header-info h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.chat-header-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Message Scrolling Body */
+.chat-messages-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  background: rgba(7, 10, 19, 0.15);
+}
+
+.system-msg {
+  align-self: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: var(--border-radius-sm);
+  text-align: center;
+  margin-top: var(--space-xs);
+  margin-bottom: var(--space-xs);
+}
+
+/* Message bubbles styling */
+.message-bubble-wrapper {
+  display: flex;
+  gap: var(--space-sm);
+  max-width: 75%;
+}
+
+.message-bubble-wrapper.target {
+  align-self: flex-start;
+}
+
+.message-bubble-wrapper.me {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.msg-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-top: 18px;
+}
+
+.msg-bubble-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.msg-sender-name {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.msg-bubble {
+  display: flex;
+  flex-direction: column;
+  padding: 0.65rem 0.95rem;
+  border-radius: 14px;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.message-bubble-wrapper.target .msg-bubble {
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  border-top-left-radius: 2px;
+}
+
+.message-bubble-wrapper.me .msg-bubble {
+  background: var(--accent-gradient);
+  color: #fff;
+  border-top-right-radius: 2px;
+}
+
+.msg-text {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.msg-time {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  align-self: flex-end;
+  margin-top: 4px;
+}
+
+.message-bubble-wrapper.me .msg-time {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Chat Room input bar */
+.chat-input-bar {
+  display: flex;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(14, 20, 36, 0.4);
+}
+
+.message-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--border-radius-md);
+  padding: var(--space-md);
+  color: #fff;
+  font-size: 0.9rem;
+  outline: none;
+  font-family: var(--font-body);
+  transition: all 0.2s ease;
+}
+
+.message-input:focus {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.15);
+}
+
+.send-btn {
+  padding: 0.7rem 1.4rem;
+  font-size: 0.85rem;
+  border-radius: var(--border-radius-md);
+  flex-shrink: 0;
+}
+
+/* Pending Simulators Placeholder Panel */
+.pending-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+}
+
+.pulse-icon {
+  font-size: 3rem;
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.pending-placeholder h3 {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+}
+
+.pending-placeholder p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  max-width: 340px;
+  line-height: 1.6;
+}
+
+.tip-highlight {
+  background: rgba(6, 182, 212, 0.08);
+  border: 1px dashed rgba(6, 182, 212, 0.2);
+  padding: var(--space-sm);
+  border-radius: var(--border-radius-md);
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.pulse-loader {
+  display: flex;
+  gap: 6px;
+  margin-top: var(--space-md);
+}
+
+.pulse-loader span {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-purple);
+  border-radius: 50%;
+  animation: pulse-dot 1.2s infinite ease-in-out;
+}
+
+.pulse-loader span:nth-child(2) {
+  animation-delay: 0.2s;
+  background: var(--accent-cyan);
+}
+
+.pulse-loader span:nth-child(3) {
+  animation-delay: 0.4s;
+  background: var(--accent-purple);
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Mobile responsive layout adjustment */
+@media (max-width: 768px) {
+  .coffeechat-container {
+    height: 70vh;
+    min-height: auto;
+    position: relative;
+  }
+
+  .rooms-list-panel {
+    width: 100%;
+    border-right: none;
+  }
+
+  .rooms-list-panel.has-selection {
+    display: none; /* Hide list when room selected */
+  }
+
+  .chat-window-panel {
+    display: none; /* Hide chat when no room selected */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+  }
+
+  .chat-window-panel.is-open {
+    display: flex; /* Show chat window overlay */
+  }
+
+  .back-to-list-btn {
+    display: block; /* Show back button on mobile */
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .message-bubble-wrapper {
+    max-width: 85%;
+  }
+}

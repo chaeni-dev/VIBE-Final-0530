@@ -1,0 +1,393 @@
+/* src/components/ProfileTab.css */
+
+.profile-tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  width: 100%;
+}
+
+.profile-header-title h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.profile-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+/* Form and Preview Layout columns */
+.profile-content-layout {
+  display: flex;
+  gap: var(--space-xl);
+  align-items: flex-start;
+  width: 100%;
+}
+
+.preview-column {
+  width: 380px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.config-column {
+  flex: 1;
+  padding: var(--space-xl);
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-lg);
+}
+
+.section-title {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+  text-align: left;
+}
+
+/* Card Preview Wrapper with Glow pulse */
+.live-card-wrapper {
+  perspective: 1000px;
+}
+
+.preview-talent-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg);
+  border-radius: var(--border-radius-lg);
+  background: var(--glass-bg);
+  border: 1px solid var(--accent-purple);
+  box-shadow: var(--neon-shadow), var(--card-shadow);
+  min-height: 290px;
+  animation: pulse-glow 3s infinite ease-in-out;
+  text-align: left;
+}
+
+.preview-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.preview-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--border-radius-md);
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.preview-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.preview-school {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  margin-bottom: 2px;
+}
+
+.preview-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.preview-dept {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.preview-bio {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-md);
+  min-height: 4.8em;
+}
+
+.preview-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--space-lg);
+}
+
+.skill-placeholder {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.preview-skill-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.preview-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.portfolio-tag-active {
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+.portfolio-tag-none {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Config Settings Form */
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  text-align: left;
+}
+
+.form-row-half {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.form-group-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group-item label {
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.helper-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: -4px;
+}
+
+.profile-input,
+.profile-select,
+.profile-textarea {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--border-radius-md);
+  padding: 0.75rem var(--space-md);
+  color: #fff;
+  font-size: 0.9rem;
+  outline: none;
+  font-family: var(--font-body);
+  transition: all 0.2s ease;
+}
+
+.profile-input:focus,
+.profile-select:focus,
+.profile-textarea:focus {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.15);
+}
+
+.profile-input.disabled {
+  background: rgba(255, 255, 255, 0.01);
+  color: var(--text-muted);
+  border-color: rgba(255, 255, 255, 0.03);
+  cursor: not-allowed;
+}
+
+.profile-select option {
+  background: var(--bg-secondary);
+  color: #fff;
+}
+
+/* Level Custom Radios */
+.level-radio-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.level-radio-label {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.01);
+  border-radius: var(--border-radius-md);
+  padding: var(--space-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.level-radio-label input[type="radio"] {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  accent-color: var(--accent-purple);
+}
+
+.radio-btn-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.radio-emoji {
+  font-size: 1.5rem;
+}
+
+.radio-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.radio-text strong {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.radio-text p {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Level Radio Active Styles */
+.level-radio-label:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.level-radio-label.active.baby {
+  border-color: var(--color-baby);
+  background: var(--color-baby-bg);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
+}
+
+.level-radio-label.active.master {
+  border-color: var(--color-master);
+  background: var(--color-master-bg);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.1);
+}
+
+/* Recommended tags pool */
+.recommended-tags-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  padding: var(--space-md);
+  border-radius: var(--border-radius-md);
+  margin-bottom: var(--space-xs);
+}
+
+.recommend-tag-btn {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-body);
+}
+
+.recommend-tag-btn:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+}
+
+.recommend-tag-btn.selected {
+  background: var(--accent-gradient);
+  color: #fff;
+  border-color: transparent;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.15);
+}
+
+.profile-input-sm {
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: var(--space-sm) var(--space-md);
+  color: #fff;
+  font-size: 0.8rem;
+  outline: none;
+  font-family: var(--font-body);
+  width: 100%;
+}
+
+.profile-input-sm:focus {
+  border-color: var(--accent-purple);
+  border-style: solid;
+}
+
+.save-profile-btn {
+  margin-top: var(--space-md);
+  width: 100%;
+  padding: 0.8rem var(--space-md);
+  font-size: 0.95rem;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+  .profile-content-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .preview-column {
+    width: 100%;
+  }
+
+  .live-card-wrapper {
+    max-width: 440px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .form-row-half {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .level-radio-group {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+}
